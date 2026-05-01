@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nueva seccion')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-plus-circle"></i> Nueva seccion</h2>
+    <form th:action="@{/admin/secciones}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Grado</label>
+                <select name="gradoId" class="form-select" required>
+                    <option th:each="g : ${grados}" th:value="${g.id}" th:text="${g.nombre}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Letra</label>
+                <input type="text" name="letra" class="form-control" maxlength="2" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Aula</label>
+                <input type="text" name="aula" class="form-control">
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/admin/secciones}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

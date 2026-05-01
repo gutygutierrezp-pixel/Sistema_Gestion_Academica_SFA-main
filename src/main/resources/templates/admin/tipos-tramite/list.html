@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tipos de tramite')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-file-earmark-text"></i> Tipos de tramite</h2>
+        <a th:href="@{/admin/tipos-tramite/nuevo}" class="btn btn-sga"><i class="bi bi-plus-circle"></i> Nuevo</a>
+    </div>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+    <div class="card">
+        <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Codigo</th><th>Nombre</th><th>Documentos requeridos</th><th>Activo</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="t : ${tipos}">
+                    <td><span class="badge bg-info" th:text="${t.codigo}"></span></td>
+                    <td th:text="${t.nombre}"></td>
+                    <td th:text="${t.documentosRequeridos}"></td>
+                    <td>
+                        <span th:if="${t.activo}" class="badge bg-success">Si</span>
+                        <span th:unless="${t.activo}" class="badge bg-secondary">No</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

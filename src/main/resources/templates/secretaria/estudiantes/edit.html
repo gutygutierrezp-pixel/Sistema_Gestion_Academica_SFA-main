@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Editar estudiante')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-pencil"></i> Editar estudiante
+        <small class="text-muted" th:text="${estudiante.dni}"></small>
+    </h2>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+
+    <form th:action="@{'/secretaria/estudiantes/' + ${estudiante.id}}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nombres</label>
+                <input type="text" name="nombres" class="form-control" th:value="${estudiante.nombres}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input type="text" name="apellidos" class="form-control" th:value="${estudiante.apellidos}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha nac.</label>
+                <input type="date" name="fechaNacimiento" class="form-control" th:value="${estudiante.fechaNacimiento}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Genero</label>
+                <select name="genero" class="form-select">
+                    <option value="">--</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"
+                            th:selected="${estudiante.genero != null and estudiante.genero.name() == g.name()}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Grado</label>
+                <select name="gradoId" class="form-select" required>
+                    <option th:each="g : ${grados}" th:value="${g.id}" th:text="${g.nombre}"
+                            th:selected="${estudiante.grado != null and estudiante.grado.id == g.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Seccion</label>
+                <select name="seccionId" class="form-select" required>
+                    <option th:each="s : ${secciones}" th:value="${s.id}"
+                            th:text="${s.grado.nombre + ' - ' + s.letra}"
+                            th:selected="${estudiante.seccion != null and estudiante.seccion.id == s.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Direccion</label>
+                <input type="text" name="direccion" class="form-control" th:value="${estudiante.direccion}">
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/secretaria/estudiantes}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

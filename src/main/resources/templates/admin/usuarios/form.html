@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuario')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-person-plus"></i>
+        <span th:text="${editando} ? 'Editar usuario' : 'Nuevo usuario'">Nuevo</span>
+    </h2>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+
+    <form th:action="${editando} ? @{'/admin/usuarios/' + ${usuario.id}} : @{/admin/usuarios}"
+          method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nombre de usuario</label>
+                <input type="text" name="username" class="form-control" th:value="${usuario.username}"
+                       th:readonly="${editando}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">DNI (sera la contrasenia inicial)</label>
+                <input type="text" name="dni" class="form-control" maxlength="8" minlength="8"
+                       th:value="${usuario.dni}" th:readonly="${editando}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Nombres</label>
+                <input type="text" name="nombres" class="form-control" th:value="${usuario.nombres}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input type="text" name="apellidos" class="form-control" th:value="${usuario.apellidos}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Correo</label>
+                <input type="email" name="correo" class="form-control" th:value="${usuario.correo}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Telefono</label>
+                <input type="text" name="telefono" class="form-control" th:value="${usuario.telefono}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Rol</label>
+                <select name="rol" class="form-select" required>
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"
+                            th:selected="${usuario.rol != null and usuario.rol.name() == r.name()}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 d-flex align-items-end" th:if="${editando}">
+                <div class="form-check">
+                    <input type="checkbox" name="activo" value="true" class="form-check-input"
+                           th:checked="${usuario.activo}">
+                    <label class="form-check-label">Activo</label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/admin/usuarios}" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

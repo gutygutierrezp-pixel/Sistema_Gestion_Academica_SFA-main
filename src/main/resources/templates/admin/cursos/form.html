@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo curso')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-journal-plus"></i> Nuevo curso</h2>
+    <form th:action="@{/admin/cursos}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Horas semanales</label>
+                <input type="number" name="horasSemanales" class="form-control" min="1" max="20">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Descripcion</label>
+                <textarea name="descripcion" class="form-control" rows="2"></textarea>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/admin/cursos}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

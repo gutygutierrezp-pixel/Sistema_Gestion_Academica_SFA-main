@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo tipo de tramite')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-file-earmark-plus"></i> Nuevo tipo de tramite</h2>
+    <form th:action="@{/admin/tipos-tramite}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Codigo (T-XXX)</label>
+                <input type="text" name="codigo" class="form-control" maxlength="10" required>
+            </div>
+            <div class="col-md-9">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Descripcion</label>
+                <textarea name="descripcion" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Documentos requeridos</label>
+                <textarea name="documentosRequeridos" class="form-control" rows="2"></textarea>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/admin/tipos-tramite}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

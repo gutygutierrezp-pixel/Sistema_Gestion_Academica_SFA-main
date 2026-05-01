@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo estudiante')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-person-plus"></i> Nuevo estudiante</h2>
+    <p class="text-muted small">Si el padre ya existe (mismo DNI), se reutilizara y vincularemos al estudiante.</p>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+
+    <form th:action="@{/secretaria/estudiantes}" method="post" class="card p-4 mt-3">
+        <h5>Datos del estudiante</h5>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">DNI</label>
+                <input type="text" name="dni" class="form-control" maxlength="8" minlength="8" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Nombres</label>
+                <input type="text" name="nombres" class="form-control" required>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Apellidos</label>
+                <input type="text" name="apellidos" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha nac.</label>
+                <input type="date" name="fechaNacimiento" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Genero</label>
+                <select name="genero" class="form-select">
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Grado</label>
+                <select name="gradoId" class="form-select" required>
+                    <option th:each="g : ${grados}" th:value="${g.id}" th:text="${g.nombre}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Seccion</label>
+                <select name="seccionId" class="form-select" required>
+                    <option th:each="s : ${secciones}" th:value="${s.id}"
+                            th:text="${s.grado.nombre + ' - ' + s.letra}"></option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Direccion</label>
+                <input type="text" name="direccion" class="form-control">
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h5>Datos del padre o apoderado</h5>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">DNI</label>
+                <input type="text" name="dniPadre" class="form-control" maxlength="8" minlength="8" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Nombres</label>
+                <input type="text" name="nombresPadre" class="form-control" required>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Apellidos</label>
+                <input type="text" name="apellidosPadre" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Telefono</label>
+                <input type="text" name="telefonoPadre" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Correo</label>
+                <input type="email" name="correoPadre" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Parentesco</label>
+                <input type="text" name="parentescoPadre" class="form-control" value="Padre">
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Direccion</label>
+                <input type="text" name="direccionPadre" class="form-control">
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/secretaria/estudiantes}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Secciones')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-grid-3x3-gap"></i> Secciones</h2>
+        <a th:href="@{/admin/secciones/nuevo}" class="btn btn-sga"><i class="bi bi-plus-circle"></i> Nueva</a>
+    </div>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+    <div class="card">
+        <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>ID</th><th>Grado</th><th>Letra</th><th>Aula</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="s : ${secciones}">
+                    <td th:text="${s.id}"></td>
+                    <td th:text="${s.grado.nombre}"></td>
+                    <td><span class="badge bg-info" th:text="${s.letra}"></span></td>
+                    <td th:text="${s.aula}"></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel del Padre de Familia')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-people-fill"></i> Panel del Padre de Familia</h2>
+    <p class="text-muted">Bienvenido, <span th:text="${usuarioActual?.nombres}">Padre</span>.</p>
+
+    <h5 class="mt-4">Mis hijos</h5>
+    <div class="row g-3">
+        <div th:if="${#lists.isEmpty(hijos)}" class="col-12">
+            <div class="alert alert-info">No hay hijos asociados a tu cuenta.</div>
+        </div>
+        <div class="col-md-4" th:each="hijo : ${hijos}">
+            <div class="card dashboard-card p-3">
+                <h5><i class="bi bi-person-circle"></i>
+                    <span th:text="${hijo.nombres + ' ' + hijo.apellidos}">Nombre</span>
+                </h5>
+                <p class="text-muted small mb-2">
+                    <span th:text="${hijo.grado != null ? hijo.grado.nombre : ''}">Grado</span>
+                    <span th:if="${hijo.seccion != null}">- <span th:text="${hijo.seccion.letra}">A</span></span>
+                </p>
+                <div class="d-grid gap-1">
+                    <a th:href="@{'/padre/hijos/' + ${hijo.id} + '/notas'}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-journal-text"></i> Notas
+                    </a>
+                    <a th:href="@{'/padre/hijos/' + ${hijo.id} + '/asistencia'}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-calendar-check"></i> Asistencia
+                    </a>
+                    <a th:href="@{'/padre/hijos/' + ${hijo.id} + '/incidencias'}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-exclamation-triangle"></i> Incidencias
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-4">Tramites</h5>
+    <a th:href="@{/padre/tramites}" class="btn btn-sga">
+        <i class="bi bi-file-earmark-text"></i> Mis tramites
+    </a>
+    <a th:href="@{/padre/tramites/nuevo}" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i> Nuevo tramite
+    </a>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

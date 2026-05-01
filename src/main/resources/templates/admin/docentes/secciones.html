@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Asignaciones del docente')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-grid"></i> Asignaciones de
+        <span th:text="${docente.nombres + ' ' + docente.apellidos}">Docente</span>
+    </h2>
+    <div th:replace="~{fragments/flash :: alerts}"></div>
+
+    <form th:action="@{'/admin/docentes/' + ${docente.id} + '/secciones'}" method="post" class="card p-3 mt-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Anio</label>
+                <select name="anioId" class="form-select" required>
+                    <option th:each="a : ${anios}" th:value="${a.id}" th:text="${a.anio}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Seccion</label>
+                <select name="seccionId" class="form-select" required>
+                    <option th:each="s : ${secciones}" th:value="${s.id}"
+                            th:text="${s.grado.nombre + ' - ' + s.letra}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Curso</label>
+                <select name="cursoId" class="form-select" required>
+                    <option th:each="c : ${cursos}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-sga w-100">
+                    <i class="bi bi-plus-circle"></i> Agregar
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card mt-3">
+        <div class="table-responsive">
+        <table class="table mb-0">
+            <thead class="table-light">
+                <tr><th>Anio</th><th>Seccion</th><th>Curso</th><th></th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${asignaciones}">
+                    <td th:text="${a.anioAcademico.anio}"></td>
+                    <td th:text="${a.seccion.grado.nombre + ' - ' + a.seccion.letra}"></td>
+                    <td th:text="${a.curso.nombre}"></td>
+                    <td>
+                        <form th:action="@{'/admin/docentes/' + ${docente.id} + '/secciones/' + ${a.id} + '/eliminar'}"
+                              method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Eliminar esta asignacion?');">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <a th:href="@{/admin/docentes}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Volver</a>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

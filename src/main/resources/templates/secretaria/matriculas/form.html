@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nueva matricula')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-journal-plus"></i> Nueva matricula</h2>
+    <form th:action="@{/secretaria/matriculas}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-7">
+                <label class="form-label">Estudiante</label>
+                <select name="estudianteId" class="form-select" required>
+                    <option th:each="e : ${estudiantes}" th:value="${e.id}"
+                            th:text="${e.dni + ' - ' + e.nombres + ' ' + e.apellidos}"></option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Anio academico</label>
+                <select name="anioId" class="form-select" required>
+                    <option th:each="a : ${anios}" th:value="${a.id}"
+                            th:text="${a.anio + ' (' + a.estado + ')'}"></option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Observaciones</label>
+                <textarea name="observaciones" class="form-control" rows="2"></textarea>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Matricular</button>
+            <a th:href="@{/secretaria/matriculas}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

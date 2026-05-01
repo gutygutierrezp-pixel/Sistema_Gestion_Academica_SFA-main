@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo bimestre')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-clock"></i> Nuevo bimestre</h2>
+    <p class="text-muted small">Si seleccionas estado ACTIVO, el bimestre activo previo del mismo anio se cerrara.</p>
+    <form th:action="@{/admin/bimestres}" method="post" class="card p-4 mt-3">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Anio academico</label>
+                <select name="anioId" class="form-select" required>
+                    <option th:each="a : ${anios}" th:value="${a.id}" th:text="${a.anio}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Numero (1-4)</label>
+                <input type="number" name="numero" class="form-control" min="1" max="4" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha inicio</label>
+                <input type="date" name="fechaInicio" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha fin</label>
+                <input type="date" name="fechaFin" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-select" required>
+                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-sga"><i class="bi bi-check2"></i> Guardar</button>
+            <a th:href="@{/admin/bimestres}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

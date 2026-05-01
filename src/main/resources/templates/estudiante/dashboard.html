@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel del Estudiante')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-mortarboard"></i> Panel del Estudiante</h2>
+    <p class="text-muted">Hola, <span th:text="${usuarioActual?.nombres}">Estudiante</span>.</p>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-3" th:each="card : ${{
+                {'/estudiante/notas','journal-text','Mis Notas'},
+                {'/estudiante/asistencia','calendar-check','Mi Asistencia'},
+                {'/estudiante/horario','calendar-week','Mi Horario'},
+                {'/estudiante/cursos','book','Mis Cursos'}
+            }}">
+            <a th:href="@{${card[0]}}" class="text-decoration-none">
+                <div class="card dashboard-card text-center p-3 h-100">
+                    <i class="bi kpi-icon" th:classappend="'bi-' + ${card[1]}"></i>
+                    <h5 class="mt-2" th:text="${card[2]}">Card</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

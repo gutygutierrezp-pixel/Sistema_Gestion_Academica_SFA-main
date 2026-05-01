@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesion')}"></head>
+<body>
+
+<div class="container">
+    <div class="card login-card">
+        <div class="login-header">
+            <i class="bi bi-mortarboard-fill" style="font-size:3rem;"></i>
+            <h3 class="mt-2 mb-0">SGA</h3>
+            <p class="mb-0 small">I.E. San Francisco de Asis - Huanta</p>
+        </div>
+        <div class="card-body p-4">
+            <div th:if="${param.error}" class="alert alert-danger py-2">
+                <i class="bi bi-exclamation-triangle"></i> Usuario o contrasenia incorrectos.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success py-2">
+                <i class="bi bi-check-circle"></i> Sesion cerrada correctamente.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-person"></i> Usuario</label>
+                    <input type="text" name="username" class="form-control" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-lock"></i> Contrasenia</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-sga w-100 mb-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Iniciar sesion
+                </button>
+            </form>
+
+            <hr>
+            <div class="text-center">
+                <small class="text-muted">Olvidaste tu contrasenia?</small><br>
+                <a th:href="@{'https://wa.me/' + ${whatsappAdmin} + '?text=' + ${#strings.replace(whatsappMensaje, ' ', '%20')}}"
+                   target="_blank"
+                   class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp"></i> Contactar al administrador
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

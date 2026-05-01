@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel del Administrador')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-shield-fill-check"></i> Panel del Administrador</h2>
+    <p class="text-muted">Bienvenido, <span th:text="${usuarioActual?.nombres}">Admin</span>.</p>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-3" th:each="card : ${{
+                {'/admin/usuarios','people','Usuarios'},
+                {'/admin/docentes','person-badge','Docentes'},
+                {'/admin/secciones','grid-3x3-gap','Secciones'},
+                {'/admin/cursos','journal-bookmark','Cursos'},
+                {'/admin/horarios','calendar-week','Horarios'},
+                {'/admin/bimestres','clock-history','Bimestres'},
+                {'/admin/tipos-tramite','file-earmark-text','Tipos de Tramite'}
+            }}">
+            <a th:href="@{${card[0]}}" class="text-decoration-none">
+                <div class="card dashboard-card text-center p-3 h-100">
+                    <i class="bi kpi-icon" th:classappend="'bi-' + ${card[1]}"></i>
+                    <h5 class="mt-2" th:text="${card[2]}">Card</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
